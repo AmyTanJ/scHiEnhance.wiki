@@ -1,11 +1,31 @@
 # Input Files
-1. High-resolution scHi-C contact maps: Single cell Hi-C files in .hic form
-2. A/B compartments profile: The A/B compartment score of cells in the form of a dictionary, where key is the cell name and value is the corresponding A/B compartment score The file name needs to be 'scAB_compartment.npy'.
-3. cell type profile: Multiple .txt files store single cell cell type or tagged information. In a certain directory, there should be .txt files with different cell tags, where the single cell IDs under that cell tag are stored in the .txt
+1. **High-resolution scHi-C contact maps**: Single cell Hi-C files in .hic form.
+
+2. **A/B compartments profile**: The A/B compartment score of cells in the form of a dictionary, where key is the cell name and value is the corresponding A/B compartment score The file name needs to be 'scAB_compartment.npy'.
+
+3. **cell type profile**: Multiple .txt files store single cell cell type or tagged information. In a certain directory, there should be .txt files with different cell tags, where the single cell IDs under that cell tag are stored in the .txt.
 
 
 # Training scHiEnhance
 ## Step1: Data processing
+First, run the command to pre-process the data.
+
+```
+cd scHiEnhance
+python Processor.py -indir -outdir 
+'
+required arguments:
+-indir              root directory where high resolution intrachromosomal Hi-C interaction .hic profile are stored
+-outdir             output directory to write preprocessing results to 
+
+optional arguments:
+-chr_list           chromosomes list to analyse(list)              Dedault: ['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19']
+-resolution         single cell Hi-C resolution(int)               Dedault: 10000
+-chunk              chunk size to split scHi-C(int)                Dedault: 200
+-padding            whether padding when dividing scHi-C(bool)     Dedault: True  
+-masking_ratio      masking ratio to impute(float)                 Dedault: 0.6         
+'
+```
 
 ## Step2: Train the patch-wise VAE
 
