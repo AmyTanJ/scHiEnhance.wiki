@@ -13,6 +13,7 @@ First, run the command to pre-process the data.
 ```
 cd scHiEnhance
 python Processor.py
+
 '
 required arguments:
 -indir              root directory where high resolution intrachromosomal Hi-C interaction .hic profile are stored
@@ -23,13 +24,20 @@ optional arguments:
 -resolution         single cell Hi-C resolution(int)               Dedault: 10000
 -chunk              chunk size to split scHi-C(int)                Dedault: 200
 -padding            whether padding when dividing scHi-C(bool)     Dedault: True  
--masking_ratio      masking ratio to impute(float)                 Dedault: 0.6         
+-masking_ratio      masking ratio to impute(float)                 Dedault: 0.6      
 '
 ```
+Output: a h5py file includes all patches information.
+
+The command will perform the following tasks:
+* At a certain high `resolution`, scHi-C contact maps are divided into non-overlapping `chunk`-size patches in the range of 0-2 Mb.
+* Given a certain `masking ratio`, masking matrics for each patch are generated.
+
 
 ## Step2: Train the patch-wise VAE
 ```
 python Patch_wise_VAE.py
+
 '
 required arguments:
 -dir                 root directory where high resolution intrachromosomal Hi-C patch-wise profile is stored
@@ -47,6 +55,7 @@ optional arguments:
 ## Step3: Train the POE framework
 ```
 python POE_VAE.py
+
 '
 required arguments:
 -dir                  root directory where patch-wise representations are stored
