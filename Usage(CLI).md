@@ -112,7 +112,7 @@ The command will perform the following tasks:
 * Feed `poe_impu_rx.hdf5` into patch-wise decoder and then generate imputed high-resolution scHi-C contact maps.
 
 ## Step5(Optional): 
-### Clsutering
+### 1. Clsutering
 ```
 python Visualization.py
 '
@@ -128,7 +128,7 @@ optional arguments:
 Output: 
 * A figure including the UMAP result and ARI score.
 
-### Generation
+### 2. Generation
 ```
 python POE_generation.py
 '
