@@ -90,6 +90,40 @@ The command will perform the following tasks:
 * Generate cell-wise representations for clustering.
 * Generate recstructed patch-wise representations for reconstructing completed patches each chromosome and each cell.
 
+## Step4: Reconstructing imputed high-resolution scHi-C contact maps.
+Fourth, reconstructing the imputed high resolution scHi-C contact maps combined with A/B compartment information.
+```
+python Reconstruction.py
 
+'
+required arguments:
+-dir                  root directory where recstructed patch-wise representations are stored
 
+optional arguments:
+-cuda                 whether to use cuda
+-num_workers          number of workers    
+'
+```
 
+Output: 
+* A `impu_rec.hdf5` file storing imputed high-resolution scHi-C contact maps.
+
+The command will perform the following tasks:
+* Feed `poe_impu_rx.hdf5` into patch-wise decoder and then generate imputed high-resolution scHi-C contact maps.
+
+## Optional: 
+* ### Clsutering
+```
+python Visualization.py
+'
+required arguments:
+-dir                  root directory where cell-wise combined representations from POE framework are stored
+-cell_type            file path containing cell type information
+
+optional arguments:
+-n_neighbors           k neighours of UMAP
+-cell_num              total cell number of scHi-C dataset   
+'
+```
+Output: 
+* A figure including the UMAP result and ARI score.
