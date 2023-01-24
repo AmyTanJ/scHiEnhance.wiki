@@ -27,7 +27,8 @@ optional arguments:
 -masking_ratio      masking ratio to impute(float)                 Dedault: 0.6      
 '
 ```
-Output: a h5py file includes all patches information.
+Output: 
+* A .h5py file includes all patches information.
 
 The command will perform the following tasks:
 * At a certain high `resolution`, scHi-C contact maps are divided into non-overlapping `chunk`-size patches in the range of 0-2 Mb.
@@ -35,6 +36,7 @@ The command will perform the following tasks:
 
 
 ## Step2: Train the patch-wise VAE
+Second, training patch-wise Variational Autoencoder(VAE) to obtain patch-wise representations.
 ```
 python Patch_wise_VAE.py
 
@@ -51,6 +53,13 @@ optional arguments:
 -batch_size           batch size
 '
 ```
+
+Output: 
+* patch -wise VAE model.
+
+The command will perform the following tasks:
+* Train patch-wise VAE through .h5py containing patch information while masking a cetain ratio of zero-value each patch.
+* Generate patch-wise representations for POE framework input.
 
 ## Step3: Train the POE framework
 ```
