@@ -121,9 +121,26 @@ required arguments:
 -cell_type            file path containing cell type information
 
 optional arguments:
--n_neighbors           k neighours of UMAP
--cell_num              total cell number of scHi-C dataset   
+-cuda                 whether to use cuda
+-num_workers          number of workers    
 '
 ```
 Output: 
 * A figure including the UMAP result and ARI score.
+
+* ### Generation
+```
+python POE_generation.py
+'
+required arguments:
+-dir                  root directory where conatains patch-wise representations
+-gen_epoch            epoch number of generation
+-gen_num              the multiple of generative cells over raw cells
+
+optional arguments:
+-cuda                 whether to use cuda
+-batch_size           batch size  
+'
+```
+Output: 
+* A `generation_rx_${gen_num}_${gen_epoch}.hdf5` file.
