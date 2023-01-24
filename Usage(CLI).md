@@ -28,7 +28,7 @@ optional arguments:
 '
 ```
 Output: 
-* A .h5py file includes all patches information.
+* A `h5_hic_dataset.h5py` file includes all patches information.
 
 The command will perform the following tasks:
 * At a certain high `resolution`, scHi-C contact maps are divided into non-overlapping `chunk`-size patches in the range of 0-2 Mb.
@@ -55,13 +55,15 @@ optional arguments:
 ```
 
 Output: 
-* patch -wise VAE model.
+* A `patch_wise_VAE.save` file storing patch-wise VAE model.
+* A `patch_wise_features.hdf5` file including patch-wise representations and A/B compartment profile.
 
 The command will perform the following tasks:
-* Train patch-wise VAE through .h5py containing patch information while masking a cetain ratio of zero-value each patch.
-* Generate patch-wise representations for POE framework input.
+* Train patch-wise VAE through `h5_hic_dataset.h5py` containing patch information while masking a certain ratio of zero-value each patch.
+* Generate patch-wise representations for each cell combined with A/B compartment profile for POE framework input.
 
 ## Step3: Train the POE framework
+Third, training the Product-of-experts(POE) framework.
 ```
 python POE_VAE.py
 
@@ -77,6 +79,17 @@ optional arguments:
 -batch_size           batch size      
 '
 ```
+
+Output: 
+* A `poe_z.hdf5` file including cell-wise representations.
+* A `poe_impu_rx.hdf5` file including reconstructed patch-wise representations from POE framework.
+* A `POE_VAE.save` file storing POE model.
+
+The command will perform the following tasks:
+* Train POE framework through `patch_wise_features.hdf5`.
+* Generate cell-wise representations for clustering.
+* Generate recstructed patch-wise representations for reconstructing completed patches each chromosome and each cell.
+
 
 
 
