@@ -4,6 +4,12 @@
 3. cell type profile: Multiple .txt files store single cell cell type or tagged information. In a certain directory, there should be .txt files with different cell tags, where the single cell IDs under that cell tag are stored in the .txt
 
 
-# Usage(CLI)
+# Training scHiEnhance
+## Step1: Data processing
+
+## Step2: Train the patch-wise VAE
+
+## Step3: Train the POE framework
+
 
 
