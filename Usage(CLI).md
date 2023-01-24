@@ -12,7 +12,7 @@ First, run the command to pre-process the data.
 
 ```
 cd scHiEnhance
-python Processor.py -indir -outdir 
+python Processor.py
 '
 required arguments:
 -indir              root directory where high resolution intrachromosomal Hi-C interaction .hic profile are stored
@@ -28,8 +28,37 @@ optional arguments:
 ```
 
 ## Step2: Train the patch-wise VAE
+```
+python Patch_wise_VAE.py
+'
+required arguments:
+-dir                 root directory where high resolution intrachromosomal Hi-C patch-wise profile is stored
+-AB_dir              root directory where scHi-C A/B compartment profile is stored
+
+optional arguments:
+-num_epochs           number of training epochs
+-learning_rate        learning rate
+-cuda                 whether to use cuda
+-test_ratio           test dataset frequency
+-batch_size           batch size
+'
+```
 
 ## Step3: Train the POE framework
+```
+python POE_VAE.py
+'
+required arguments:
+-dir                  root directory where patch-wise representations are stored
+
+optional arguments:
+-num_epochs           number of training epochs
+-learning_rate        learning rate
+-cuda                 whether to use cuda
+-test_ratio           test dataset frequency
+-batch_size           batch size      
+'
+```
 
 
 
